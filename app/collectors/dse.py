@@ -1,4 +1,5 @@
-﻿import os
+﻿import math
+import os
 import re
 
 import httpx
@@ -17,7 +18,8 @@ def _norm(text: str) -> str:
 def _num(text: str):
     cleaned = text.replace(",", "").strip()
     try:
-        return float(cleaned)
+        value = float(cleaned)
+        return value if math.isfinite(value) else None
     except ValueError:
         return None
 
@@ -66,7 +68,8 @@ def fetch_prices():
                 if key == "ticker" or idx is None or idx >= len(cells):
                     continue
                 row[key] = _num(cells[idx])
-            rows.append(row)
+            if any(row.get(field) is not None for field in ("ltp", "close")):
+                rows.append(row)
         if rows:
             return rows
 

@@ -1,13 +1,11 @@
 name: AVQ offline tests
 on:
   workflow_dispatch:
-  push:
-    branches: [avq-news-pilot]
 permissions:
   contents: read
 jobs:
   offline:
-    if: github.ref == 'refs/heads/avq-news-pilot' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Test AVQ offline suite [avq-offline]')
+    if: github.ref == 'refs/heads/avq-news-pilot'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     env:
@@ -31,3 +29,4 @@ jobs:
           python -B avq/test_integration.py
           python -B avq/test_persistence.py
           python -B -m unittest discover -s avq_news_pilot -p 'test_*.py' -v
+          python -B -m unittest avq.test_dse -v
