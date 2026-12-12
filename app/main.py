@@ -1,4 +1,5 @@
 ﻿import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -11,6 +12,12 @@ STATE_FILE = BASE.parent / "data" / "state.json"
 
 app = FastAPI(title="Lipika Ops")
 app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
+
+# Explicit pilot opt-in only. No startup jobs or scheduler loop.
+if os.getenv("AVQ_PILOT_API") == "1":
+    from avq.controller import configured_controller, create_router
+
+    app.include_router(create_router(configured_controller(), os.getenv("AVQ_PILOT_TOKEN")))
 
 TASKS = [
     {"id": "dse_daily", "name": "DSE daily data collect", "phase": 2, "status": "planned"},

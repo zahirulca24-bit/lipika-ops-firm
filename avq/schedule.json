@@ -1,0 +1,14 @@
+{
+  "timezone": "Asia/Dhaka",
+  "sessions": {},
+  "tasks": {
+    "audit_opp": {"rule":"twice", "morning":null, "evening":null},
+    "reg_watch": {"rule":"twice", "morning":null, "evening":null},
+    "dse_daily": {"rule":"after_close", "time":null},
+    "dse_position": {"rule":"hourly", "first":null},
+    "dse_watchlist": {"rule":"hourly", "first":null},
+    "dse_ai": {"rule":"once_session_day", "time":null, "retries":0},
+    "email_triage": {"rule":"external", "owner":"Dot"},
+    "mock": {"rule":"daily", "time":null, "timeout":3, "retries":1}
+  }
+}
