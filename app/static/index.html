@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lipika Ops</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;padding:24px}
+h1{margin:0 0 4px}
+.sub{color:#94a3b8;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:8px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #334155}
+th{background:#334155}
+.badge{padding:2px 8px;border-radius:999px;font-size:12px}
+.planned{background:#475569}.running{background:#2563eb}.done{background:#16a34a}.error{background:#dc2626}
+</style>
+</head>
+<body>
+<h1>Lipika Ops: Task Dashboard</h1>
+<div class="sub" id="meta">loading...</div>
+<table>
+<thead><tr><th>Phase</th><th>Task</th><th>Status</th><th>Last run</th><th>Result</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<script>
+async function load() {
+  const r = await fetch('/api/status');
+  const d = await r.json();
+  document.getElementById('meta').textContent = 'Updated: ' + new Date(d.now).toLocaleString();
+  document.getElementById('rows').innerHTML = d.tasks.map(t =>
+    `<tr><td>${t.phase}</td><td>${t.name}</td>` +
+    `<td><span class="badge ${t.status}">${t.status}</span></td>` +
+    `<td>${t.last_run || '—'}</td><td>${t.last_result}</td></tr>`
+  ).join('');
+}
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>
