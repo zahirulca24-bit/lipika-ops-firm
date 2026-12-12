@@ -1,0 +1,33 @@
+name: AVQ offline tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [avq-news-pilot]
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: github.ref == 'refs/heads/avq-news-pilot' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Test AVQ offline suite [avq-offline]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHON_DOTENV_DISABLED: "1"
+      AVQ_TASK_STORE: local
+      AVQ_PILOT_API: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - name: Offline regression suite
+        run: |
+          python -m pip check
+          python -m compileall -q app avq avq_news_pilot scripts
+          python -B avq/test_pilot.py
+          python -B avq/test_integration.py
+          python -B avq/test_persistence.py
+          python -B -m unittest discover -s avq_news_pilot -p 'test_*.py' -v

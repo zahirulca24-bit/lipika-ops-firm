@@ -113,4 +113,3 @@ class TaskStore:
             run_key=key or uuid4().hex, business_date=now.date().isoformat(),
             status=status, started_at=now.isoformat(), finished_at=now.isoformat(),
             message=message[:500], requested_by="legacy", attempts=[] if status=="skipped" else [status]))[0])
-

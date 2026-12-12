@@ -907,7 +907,7 @@
 
         <div class="composer-box">
           <textarea class="composer-textarea" id="taskInput" rows="1" placeholder="Do anything — e.g., Run Phase 4 financial analysis..."></textarea>
-          
+
           <div class="composer-toolbar">
             <div class="toolbar-left">
               <button class="icon-btn" title="Attach file or skill">
@@ -983,7 +983,7 @@
       <div class="inspector-box" id="inspectorBox">
         <div class="inspector-title" id="inspTitle">Details</div>
         <div class="inspector-desc" id="inspDesc">Ekta card select korun ba niche command likhun.</div>
-        <button class="run-action-btn" id="inspRunBtn" style="display: none;" onclick="runSelectedPhase()">Run Phase Now</button>
+        <button class="run-action-btn" id="inspRunBtn" style="display: none;" disabled>Manual run disabled</button>
       </div>
     </div>
   </section>
@@ -1035,23 +1035,35 @@
       }
     }
 
-    function runSelectedPhase() {
-      if (!activeCard) return;
-      activeCard.classList.add('running');
-      const badge = activeCard.querySelector('.status-badge');
-      badge.innerHTML = '<span class="status-dot"></span> running';
-      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      activeCard.querySelector('.phase-meta').innerText = `Last run: ${now}`;
+    async function refreshStatus() {
+      const cards = document.querySelectorAll('.phase-card');
+      let tasks = [];
+      try {
+        const response = await fetch('/api/status', {cache: 'no-store'});
+        if (!response.ok) throw new Error('Status unavailable');
+        tasks = (await response.json()).tasks;
+        if (!Array.isArray(tasks)) throw new Error('Invalid status');
+      } catch {
+        tasks = [];
+      }
+      cards.forEach(card => {
+        const phase = Number(card.querySelector('.phase-label').textContent.split(' ').pop());
+        const task = tasks.find(item => item.phase === phase);
+        const badge = card.querySelector('.status-badge');
+        badge.replaceChildren(badge.querySelector('.status-dot'), ' ' + (task?.status || 'unavailable'));
+        card.classList.toggle('running', task?.status === 'running');
+        card.querySelector('.phase-meta').textContent = 'Last run: ' + (task?.last_run || '—');
+      });
     }
+    refreshStatus();
+    setInterval(refreshStatus, 30000);
 
     function submitTask() {
-      const input = document.getElementById('taskInput');
-      const text = input.value.trim();
-      if (!text) return;
-      document.getElementById('inspTitle').innerText = "Queued Task";
-      document.getElementById('inspDesc').innerText = `Command: "${text}" (${approvalModes[modeIndex]})`;
+      if (!document.getElementById('taskInput').value.trim()) return;
+      document.getElementById('inspTitle').textContent = 'Manual execution disabled';
+      document.getElementById('inspDesc').textContent = 'No task was queued. This dashboard is read-only.';
       document.getElementById('inspRunBtn').style.display = 'none';
-      input.value = '';
+      if (document.getElementById('rightPanel').classList.contains('hidden')) toggleRightPanel();
     }
 
     // Auto-resize textarea & Enter to send

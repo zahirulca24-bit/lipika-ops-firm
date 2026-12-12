@@ -1,7 +1,38 @@
 [
- {"name":"BPPA","task":"audit_opp","url":"https://www.bppa.gov.bd/","enabled":true},
- {"name":"ICAB","task":"reg_watch","url":"https://www.icab.org.bd/","enabled":true},
- {"name":"BSEC","task":"reg_watch","url":"https://sec.gov.bd/","enabled":true},
- {"name":"Bangladesh Bank","task":"reg_watch","url":"https://www.bb.org.bd/","enabled":true},
- {"name":"NBR","task":"reg_watch","url":"https://nbr.gov.bd/","enabled":true}
+  {
+    "name": "BPPA",
+    "task": "audit_opp",
+    "url": "https://www.bppa.gov.bd/advertisement-notices/advertisement-services.html",
+    "enabled": true
+  },
+  {
+    "name": "ICAB",
+    "task": "reg_watch",
+    "url": "https://www.icab.org.bd/icabadmin/api/v1/get/page?slug=%2Fcircular-members",
+    "enabled": true
+  },
+  {
+    "name": "BSEC",
+    "task": "reg_watch",
+    "url": "https://sec.gov.bd/",
+    "enabled": true
+  },
+  {
+    "name": "Bangladesh Bank",
+    "task": "reg_watch",
+    "url": "https://www.bb.org.bd/",
+    "enabled": true
+  },
+  {
+    "name": "NBR",
+    "task": "reg_watch",
+    "url": "https://nbr.gov.bd/",
+    "enabled": true
+  },
+  {
+    "name": "NBR Income Tax SRO",
+    "task": "reg_watch",
+    "url": "https://nbr.gov.bd/regulations/sros/income-tax-sros/eng",
+    "enabled": true
+  }
 ]
